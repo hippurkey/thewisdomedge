@@ -158,13 +158,22 @@ section[id]{scroll-margin-top:84px}
 
 /* ===== AI Scam Shield landing + thank-you pages ===== */
 .ss-hero{padding:48px 0 56px}
-.ss-hero-in{display:grid;grid-template-columns:1fr 460px;gap:48px;align-items:start}
+.ss-hero-in{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start}
 .ss-hero h1{font-size:clamp(2.3rem,5vw,3.4rem)}
-.ss-cover{margin:8px 0 0;max-width:340px}
+.ss-hero-text .ss-form-card{margin-top:8px}
+.ss-cover{margin:0;max-width:340px}
 .ss-cover img,.ss-page img,.ss-cover-sm{border:4px double var(--gold);border-radius:6px;box-shadow:0 10px 26px rgba(11,36,71,.22);background:#fff}
 .ss-form-card h2{font-size:clamp(1.8rem,3.4vw,2.2rem)}
 .optional{font-weight:normal;color:#444;font-size:1.05rem}
 .ss-privacy{margin-top:1em;font-weight:bold;color:var(--navy)}
+.ss-trust{font-size:1.4rem;line-height:1.65;margin:0 0 1em;color:var(--ink)}
+.ss-trust p{margin:0 0 .85em}
+.ss-trust-sign{font-style:italic;color:var(--navy);font-size:1.25rem;margin:0 0 1.1em}
+.ss-jump-wrap{margin:0 0 1.2em}
+.ss-jump{min-height:56px;padding:16px 28px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#signup{scroll-margin-top:84px}
+.ss-next-step{margin:1.1em 0 0;padding:14px 16px;background:var(--cream);border-left:6px solid var(--navy);border-radius:6px;color:var(--ink);font-size:1.1rem}
+.ss-next-step:last-child{margin-bottom:0}
 .ss-inside{background:var(--cream)}
 .ss-list li{line-height:1.55}
 .ss-peek{background:var(--parch)}
@@ -187,8 +196,9 @@ section[id]{scroll-margin-top:84px}
   body.ss{font-size:1.25rem}
   .ss-hero{padding:32px 0 40px}
   .ss-hero-in,.ss-peek-in{grid-template-columns:1fr;gap:28px}
-  .ss-hero-text{text-align:center}
-  .ss-cover{max-width:240px;margin:0 auto}
+  .ss-hero-text{text-align:left}
+  .ss-jump{display:flex;width:100%}
+  .ss-cover{order:2;max-width:240px;margin:0 auto}
   .ss-page{max-width:300px;margin:0 auto}
   .ss-bio{flex-direction:column;align-items:center;text-align:center;padding:24px 20px}
   .ss-confirm{padding:20px}
