@@ -61,9 +61,11 @@ src="https://www.facebook.com/tr?id=1197254199399345&ev=PageView&noscript=1"
 <section class="ss-next" aria-labelledby="next-h">
   <div class="wrap narrow">
     <div class="ss-confirm" id="confirm-step">
-      <h2 id="next-h">One more small step</h2>
-      <p>We just sent you an email from The Wisdom Edge. Please open it and click the button to confirm your address. That way your weekly tips can reach you.</p>
-      <p>Don&rsquo;t see it in a few minutes? Look in your spam or promotions folder.</p>
+      <!-- REVIEW DRAFT: this wording assumes Kit "Auto-confirm new subscribers" is ON (single opt-in).
+           Deploy it only together with that Kit change. If Kit stays double opt-in, keep the old "One more small step" text. -->
+      <h2 id="next-h">You&rsquo;re on the list</h2>
+      <p>I just sent you a short welcome email from Glenn Lee at The Wisdom Edge. There&rsquo;s nothing else you need to do.</p>
+      <p>Don&rsquo;t see it in a few minutes? Look in your Promotions or spam folder, and drag it to your inbox so my weekly tips reach you.</p>
     </div>
     <div class="ss-confirm ss-confirmed" id="confirmed-step" hidden>
       <h2>Your email is confirmed</h2>
@@ -117,17 +119,25 @@ src="https://www.facebook.com/tr?id=1197254199399345&ev=PageView&noscript=1"
 
 <script>
 (function () {
-  // Kit's confirmation email can send people back here with ?confirmed=1
+  // Count ONE Meta "Lead" per browser session when someone arrives here right after
+  // a successful sign-up (flag set by /scam-shield/ on submit), or from Kit's
+  // confirmation link (?confirmed=1). No name or email is sent to Meta.
+  function countLead(source) {
+    try {
+      if (sessionStorage.getItem('we_meta_lead') || typeof fbq !== 'function') return;
+      var id = 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      fbq('track', 'Lead', { content_name: 'AI Scam Shield Guide', source: source }, { eventID: id });
+      sessionStorage.setItem('we_meta_lead', id);
+    } catch (e) {}
+  }
+  var fromForm = false;
+  try { fromForm = !!sessionStorage.getItem('we_signup_ok'); sessionStorage.removeItem('we_signup_ok'); } catch (e) {}
+  if (fromForm) countLead('form');
+
   if (/[?&]confirmed=1\b/.test(window.location.search)) {
     document.getElementById('confirm-step').hidden = true;
     document.getElementById('confirmed-step').hidden = false;
-    // Count a confirmed sign-up once per browser session. No name or email is sent to Meta.
-    try {
-      if (!sessionStorage.getItem('we_meta_lead') && typeof fbq === 'function') {
-        fbq('track', 'Lead');
-        sessionStorage.setItem('we_meta_lead', '1');
-      }
-    } catch (e) {}
+    countLead('confirm_link');
   }
   var name = '';
   try { name = sessionStorage.getItem('ss_first_name') || ''; } catch (e) {}
